@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make gcc musl-tools fonts-dejavu-core libx11-data
+      - name: Build
+        run: make && ./mote --version && ./mote --modules && ./mote --check -c config/config
+      - name: Test with memory checks
+        run: make test
+      - name: Random input
+        run: python3 tests/fuzz.py 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mote-linux-x86_64
+          path: mote
