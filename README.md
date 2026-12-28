@@ -71,3 +71,7 @@ On X11 the picture of the window stays in the X server, and mote needs about
 1280x800 window, twice that while text is streaming past. mote gives it back
 after a second without changes if the compositor allows it (`free_when_idle`),
 and `half_memory` halves it at the price of less exact colors.
+
+## License
+
+[MIT](LICENSE)
