@@ -1,0 +1,8 @@
+/build/
+/mote
+/mote-debug
+/tests/screen
+/tests/tmp.conf
+*.o
+__pycache__/
+/.claude/

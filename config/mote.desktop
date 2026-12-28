@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=mote
+GenericName=Terminal
+Comment=A very small terminal emulator
+Exec=mote
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupWMClass=mote

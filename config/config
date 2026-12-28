@@ -1,0 +1,161 @@
+# mote's settings
+#
+# This is the file ~/.config/mote/config (if you have none, these defaults are
+# used). Change a value, save, and open a new window. If you make a mistake,
+# the new window tells you which line it is on and uses the default instead.
+#
+# Lines that start with # are comments, and so is everything after a # with a
+# space on both sides. Put "quotes" around a value to keep such a # or spaces at
+# its ends. You can delete everything you do not want to change: a file with one
+# single setting in it works too. "mote --check" looks for mistakes.
+
+
+[font]
+# A name like "JetBrains Mono" or a path like ~/.fonts/Hack-Regular.ttf.
+file = DejaVuSansMono
+size = 12
+
+# Files for bold and italic. Left empty, mote looks for them next to the font
+# above, and makes its own if there are none.
+bold =
+italic =
+bold_italic =
+
+# Where to look for characters that the font does not have, best one first.
+# The ones that are not installed are skipped.
+fallback = DejaVuSans, Symbola, Symbola_hint, NotoSansSymbols2, NotoEmoji, NotoSansMonoCJK, NotoSansCJK, WenQuanYi Zen Hei, DroidSansFallbackFull, DroidSansFallback, Unifont, FreeMono, FreeSans
+
+# 1.0 is what the font asks for. Try 1.2 for more room between lines.
+line_height = 1.0
+# Extra pixels between letters. Can be negative.
+letter_spacing = 0
+# Fit the height of small letters to whole pixels, which looks sharper.
+crisp = yes
+
+
+[window]
+# Size of a new window in characters. i3 and Sway choose the size themselves.
+columns = 80
+rows = 24
+# Empty pixels around the text.
+padding = 4
+# Mark the window as urgent when a program rings the bell in the background.
+bell = yes
+
+
+[cursor]
+# block, underline or bar
+shape = block
+# Milliseconds between blinks. 0 does not blink, and uses the least power.
+blink = 0
+
+
+[scroll]
+# Lines to remember. Memory is only used once there is something to remember:
+# 1000 ordinary lines take roughly 50 to 100 kB.
+lines = 1000
+# Lines per notch of the mouse wheel.
+wheel = 3
+# The same, inside programs such as less that have no mouse support.
+wheel_in_programs = 3
+
+
+[selection]
+# Double click selects letters, digits and these characters.
+word_characters = _-./~?&=%+#@:
+# Selected text can always be pasted with the middle mouse button. With yes, it
+# also goes to the clipboard at once.
+copy_on_select = no
+# Let programs (vim, tmux, also over ssh) set the clipboard. They can never
+# read it.
+programs_can_copy = yes
+
+
+[links]
+# Ctrl+click on a link starts this program with the link. Options are fine:
+# firefox --new-tab
+open_with = xdg-open
+# What a link starts with.
+starts_with = https:// http:// ftp:// mailto: www.
+
+
+[shell]
+# Left empty: your own shell. Options are fine: /bin/bash --norc
+program =
+# Start it as a login shell.
+login = no
+# Keep the window open when the shell or program ends.
+hold = no
+# What programs believe this terminal is. Most know xterm-256color.
+term = xterm-256color
+
+
+[colors]
+background = #1e1e2e
+foreground = #cdd6f4
+cursor = #f5e0dc
+cursor_text = #1e1e2e
+selection = #45475a
+selection_text = #cdd6f4
+
+black = #45475a
+red = #f38ba8
+green = #a6e3a1
+yellow = #f9e2af
+blue = #89b4fa
+magenta = #f5c2e7
+cyan = #94e2d5
+white = #a6adc8
+
+bright_black = #585b70
+bright_red = #f38ba8
+bright_green = #a6e3a1
+bright_yellow = #f9e2af
+bright_blue = #89b4fa
+bright_magenta = #f5c2e7
+bright_cyan = #94e2d5
+bright_white = #bac2de
+
+# Show bold text in the bright version of its color.
+bold_is_bright = no
+
+# The other 240 of the 256 colors can be set too: color16 to color255.
+
+# A theme is just a file with lines like the ones above. This would use one:
+# include = themes/gruvbox-dark
+# There are also solarized-light, nord and plain-black. The last line wins, so
+# keep this below the colors above, and put changes of your own after it.
+
+
+[wayland]
+# Only for Wayland: use 16-bit color. The picture of the window then takes half
+# the memory, but colors are less exact.
+half_memory = no
+# Only for Wayland: give the picture back when nothing has changed for a second.
+# That is most of the memory mote uses there. The next change paints it again.
+free_when_idle = yes
+
+
+[keys]
+# key = action. Modifiers are ctrl, shift, alt and super, joined with +. Keys are
+# single characters or names: enter, escape, tab, space, backspace, insert,
+# delete, home, end, pageup, pagedown, up, down, left, right, plus, minus, f1...
+# "none" removes a key: ctrl+shift+n = none
+ctrl+shift+c = copy
+ctrl+shift+v = paste
+shift+insert = paste_selection
+shift+pageup = scroll_page_up
+shift+pagedown = scroll_page_down
+ctrl+shift+up = scroll_up
+ctrl+shift+down = scroll_down
+shift+home = scroll_top
+shift+end = scroll_bottom
+ctrl+plus = font_bigger
+ctrl+equal = font_bigger
+ctrl+minus = font_smaller
+ctrl+0 = font_reset
+ctrl+shift+n = new_window
+# Other actions: clear_history, reset, run and send. "run" starts a program and
+# "send" types text, in which \r is Enter and \e is Escape:
+# ctrl+shift+f = run firefox
+# ctrl+shift+l = send ls -la\r
