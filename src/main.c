@@ -39,7 +39,7 @@ static int set_shape(const char *key, const char *v)
 
 extern char *font_names[4], *font_fallback, *shell_program, *shell_term;
 extern float font_line_height, font_spacing;
-extern int font_crisp, bold_is_bright, shell_login;
+extern int font_crisp, bold_is_bright, plain_prompt, shell_login;
 
 const struct option core_options[] = {
 	{ "font", "file", T_PATH, &font_names[0] },
@@ -62,6 +62,7 @@ const struct option core_options[] = {
 	{ "shell", "hold", T_BOOL, &hold },
 	{ "shell", "term", T_STR, &shell_term },
 	{ "colors", "bold_is_bright", T_BOOL, &bold_is_bright },
+	{ "colors", "plain_prompt", T_BOOL, &plain_prompt },
 	{ "colors", "*", T_FN, .fn = colors_set },
 	{ "keys", "*", T_FN, .fn = binding_set },
 	{ 0 }

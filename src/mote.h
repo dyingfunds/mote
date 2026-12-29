@@ -175,6 +175,7 @@ char *clean_text(const char *s, size_t n); /* a copy: valid UTF-8, no controls *
 /* ------------------------------------------------------------------ shell */
 
 int pty_open(char **argv, const char *dir);
+int shell_in_front(void);
 void pty_size(void);
 void pty_write(const void *s, size_t n);
 int pty_flush(void);             /* nonzero while output is still queued */

@@ -17,6 +17,7 @@ char *shell_program, *shell_term;
 int shell_login;
 
 static pid_t child;
+static char own_shell;                 /* no program was asked for with -e */
 static char *queue;                /* output the shell has not read yet */
 static size_t qlen, qcap, qpos;
 
@@ -120,6 +121,7 @@ int pty_open(char **argv, const char *dir)
 	}
 	pty_fd = fd;
 	pty_size();
+	own_shell = !argv;
 	child = fork();
 	if (child < 0) die("cannot start a process: %s", strerror(errno));
 	if (!child) run_shell(argv, dir, name);
@@ -188,6 +190,12 @@ int pty_exited(int *status)
 			done = 1;
 		}
 	return done;
+}
+
+/* Is the shell itself reading the keyboard, not something it started? */
+int shell_in_front(void)
+{
+	return own_shell && child > 0 && tcgetpgrp(pty_fd) == child;
 }
 
 /* The directory that the program in the terminal is in. */

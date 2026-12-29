@@ -11,9 +11,10 @@
 
 
 [font]
-# A name like "JetBrains Mono" or a path like ~/.fonts/Hack-Regular.ttf.
-file = DejaVuSansMono
-size = 12
+# A name like "JetBrains Mono" or a path like ~/.fonts/Hack-Regular.ttf. With
+# several, separated by commas, the first one that is installed is used.
+file = NimbusMonoPS-Bold, DejaVuSansMono
+size = 11
 
 # Files for bold and italic. Left empty, mote looks for them next to the font
 # above, and makes its own if there are none.
@@ -26,7 +27,7 @@ bold_italic =
 fallback = DejaVuSans, Symbola, Symbola_hint, NotoSansSymbols2, NotoEmoji, NotoSansMonoCJK, NotoSansCJK, WenQuanYi Zen Hei, DroidSansFallbackFull, DroidSansFallback, Unifont, FreeMono, FreeSans
 
 # 1.0 is what the font asks for. Try 1.2 for more room between lines.
-line_height = 1.0
+line_height = 0.88
 # Extra pixels between letters. Can be negative.
 letter_spacing = 0
 # Fit the height of small letters to whole pixels, which looks sharper.
@@ -38,7 +39,7 @@ crisp = yes
 columns = 80
 rows = 24
 # Empty pixels around the text.
-padding = 4
+padding = 6
 # Mark the window as urgent when a program rings the bell in the background.
 bell = yes
 
@@ -53,7 +54,7 @@ blink = 0
 [scroll]
 # Lines to remember. Memory is only used once there is something to remember:
 # 1000 ordinary lines take roughly 50 to 100 kB.
-lines = 1000
+lines = 5000
 # Lines per notch of the mouse wheel.
 wheel = 3
 # The same, inside programs such as less that have no mouse support.
@@ -91,39 +92,44 @@ term = xterm-256color
 
 
 [colors]
-background = #1e1e2e
-foreground = #cdd6f4
-cursor = #f5e0dc
-cursor_text = #1e1e2e
-selection = #45475a
-selection_text = #cdd6f4
+background = #000000
+foreground = #e6e6e6
+cursor = #e6e6e6
+cursor_text = #000000
+selection = #e6e6e6
+selection_text = #3a3a3a
 
-black = #45475a
-red = #f38ba8
-green = #a6e3a1
-yellow = #f9e2af
-blue = #89b4fa
-magenta = #f5c2e7
-cyan = #94e2d5
-white = #a6adc8
+black = #222222
+red = #cc6666
+green = #99b27f
+yellow = #d8c48a
+blue = #8fa6c0
+magenta = #b294bb
+cyan = #8abeb7
+white = #d0d0d0
 
-bright_black = #585b70
-bright_red = #f38ba8
-bright_green = #a6e3a1
-bright_yellow = #f9e2af
-bright_blue = #89b4fa
-bright_magenta = #f5c2e7
-bright_cyan = #94e2d5
-bright_white = #bac2de
+bright_black = #666666
+bright_red = #d58d8d
+bright_green = #b5c79f
+bright_yellow = #e5d6a7
+bright_blue = #adbdd2
+bright_magenta = #c7b2cd
+bright_cyan = #a9d0cb
+bright_white = #ffffff
 
 # Show bold text in the bright version of its color.
-bold_is_bright = no
+bold_is_bright = yes
+
+# Show the shell's prompt, and what you type there, without colors. What your
+# commands print keeps its colors. Works with bash, zsh and fish.
+plain_prompt = yes
 
 # The other 240 of the 256 colors can be set too: color16 to color255.
 
 # A theme is just a file with lines like the ones above. This would use one:
 # include = themes/gruvbox-dark
-# There are also solarized-light, nord and plain-black. The last line wins, so
+# There are also catppuccin-mocha, solarized-light, nord and
+# plain-black. The last line wins, so
 # keep this below the colors above, and put changes of your own after it.
 
 

@@ -24,7 +24,32 @@ jobs:
         run: make test
       - name: Random input
         run: python3 tests/fuzz.py 300
+      - name: Pack
+        run: |
+          mkdir -p pack/mote && cp -r mote config/mote.desktop config/themes pack/mote/
+          tar -C pack -czf mote-linux-x86_64.tar.gz mote
       - uses: actions/upload-artifact@v4
         with:
           name: mote-linux-x86_64
-          path: mote
+          path: mote-linux-x86_64.tar.gz
+
+  release: # what install.sh downloads
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mote-linux-x86_64
+      - run: |
+          gh release view latest >/dev/null 2>&1 ||
+            gh release create latest --target "$GITHUB_SHA" --title "Latest build" \
+              --notes "Built from the main branch after every change. install.sh downloads it."
+          gh release upload latest mote-linux-x86_64.tar.gz --clobber

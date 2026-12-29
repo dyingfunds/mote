@@ -8,19 +8,11 @@ without any libraries.
 ## Install
 
 ```bash
-make && make install
+curl -fsSL https://raw.githubusercontent.com/dyingfunds/mote/main/install.sh | sh
 ```
 
-This needs `make` and either `musl-gcc` (package `musl-tools`; smallest result)
-or `gcc`. It installs to `~/.local/bin`, so no password is needed. Use
-`sudo make install PREFIX=/usr/local` for everyone on the computer; each person
-then gets their own settings file with
-`mkdir -p ~/.config/mote && mote --print-config > ~/.config/mote/config`.
-
-If the shell does not find `mote`, `~/.local/bin` is missing from your `PATH`.
-Logging out and in again often fixes that; `~/.local/bin/mote` always works.
-
-`make uninstall` removes the program and its menu entry and keeps your settings.
+That is all: no password, nothing to build, and it works on any Linux. Run it
+again to update; your settings are kept.
 
 For i3 or Sway, put this in your config:
 
@@ -54,6 +46,11 @@ To try something without changing the file: `mote -o font.size=16`.
 All of them can be changed under `[keys]`.
 
 ## Make it yours
+
+To build it yourself, get the code and run `make && make install`. This needs
+`make` and `gcc` (or `musl-gcc`, which makes it smaller). `make uninstall` removes
+the program and its menu entry and keeps your settings.
+`sudo make install PREFIX=/usr/local` installs it for everyone on the computer.
 
 [modules.mk](modules.mk) switches features on and off, and
 [docs/MODULES.md](docs/MODULES.md) shows how to write your own in one file.

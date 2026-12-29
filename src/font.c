@@ -108,7 +108,11 @@ static int open_variant(struct sfnt *f, const char *name, int which)
 	const char *dot = ending(name);
 	int n = dot - name;
 	char path[1024];
-	if (n > 7 && !strncasecmp(name + n - 7, "regular", 7)) n -= 7;
+	if (n > 5 && !strncasecmp(name + n - 4, "bold", 4)) { /* bold to begin with */
+		if (which == 1) return open_named(f, name);
+		which = 3;
+		n -= 4;
+	} else if (n > 7 && !strncasecmp(name + n - 7, "regular", 7)) n -= 7;
 	else if (n > 2 && !strncasecmp(name + n - 2, "-r", 2)) n -= 1;
 	while (n > 1 && (name[n - 1] == '-' || name[n - 1] == ' ' || name[n - 1] == '_')) n--;
 	for (int i = 0; i < 5 && *ends[which][i]; i++) {
@@ -154,6 +158,31 @@ static struct sfnt *fallback(int n, int *end)
 	return more[n].f.d ? &more[n].f : NULL;
 }
 
+/* "file" may be a list. Keeps the first one that is there. */
+static int open_first(void)
+{
+	char *s = font_names[0], *comma, name[512];
+	while (s && (comma = strchr(s, ','))) {
+		while (*s == ' ') s++;
+		int n = comma - s;
+		while (n > 0 && s[n - 1] == ' ') n--;
+		snprintf(name, sizeof name, "%.*s", n, s);
+		if (*name && open_named(&style[0].f, name)) {
+			style[0].tried = 1;
+			free(font_names[0]);
+			font_names[0] = xstrdup(name);
+			return 1;
+		}
+		s = comma + 1;
+	}
+	if (s && s != font_names[0]) {
+		s = xstrdup(s + strspn(s, " "));
+		free(font_names[0]);
+		font_names[0] = s;
+	}
+	return !!styled(0);
+}
+
 static void open_regular(void)
 {
 	static const char *const usual[] = {
@@ -161,9 +190,9 @@ static void open_regular(void)
 		"UbuntuMono-R", "Hack", "FiraMono", "FiraCode", "JetBrainsMono", "SourceCodePro",
 		"CascadiaMono", "RobotoMono", "FreeMono", "AdwaitaMono", "Cousine", "Inconsolata",
 	};
+	if (style[0].f.d || open_first()) return;
 	const char *want = font_names[0];
 	int any = !want || !strcasecmp(want, "monospace") || !strcmp(want, usual[0]), cff;
-	if (styled(0)) return;
 	cff = sfnt_unreadable;
 	for (int i = 0; i < LEN(usual); i++)
 		if (open_named(&style[0].f, usual[i])) {

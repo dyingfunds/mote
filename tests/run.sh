@@ -107,7 +107,7 @@ check "device attributes"     '\\e[?62;22c'             5x2  'text:\e[c' replies
 check "cursor report"         '\\e[2;3R'                5x2  'text:\e[2;3H\e[6n' replies
 check "mode report"           '\\e[?2004;1$y'           5x2  'text:\e[?2004h\e[?2004$p' replies
 check "unknown mode"          '\\e[?9999;0$y'           5x2  'text:\e[?9999$p' replies
-check "background colour"     '\\e]11;rgb:1e1e/1e1e/2e2e\\x07' 5x2 'text:\e]11;?\a' replies
+check "background colour"     '\\e]11;rgb:0000/0000/0000\\x07' 5x2 'text:\e]11;?\a' replies
 check "size report"           '\\e[8;2;5t'              5x2  'text:\e[18t' replies
 check "status string"         '\\eP1$r0;1;38:5:1m\\e\\' 5x2 'text:\e[1;31m\eP$qm\e\\' replies
 check "title"                 'title: hi there'         5x2  'text:\e]0;hi\x01 there\a'
@@ -165,7 +165,7 @@ for s in 7 8 9 10 11 12 13 14 16 20; do
 	got=$(./screen 9x2 ink:95,0,$s)
 	if [[ $got == bright* ]]; then pass=$((pass + 1)); else fail=$((fail + 1)); echo "FAILED: _ is $got at size $s"; fi
 done
-check "icons far up"          'bright ----'             9x2  ink:983627,0,12
+check "icons far up"          'bright ----'             9x2  set:font.line_height=1 ink:983627,0,12
 check "tags are invisible"    'dark ----'               9x2  ink:917569,0,12
 check "half blocks meet"      'bright ltr-\nbright l-rb' 9x2 ink:9600,0,12 ink:9604,0,12
 

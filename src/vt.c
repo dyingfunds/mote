@@ -28,6 +28,16 @@ static int ntitles;
 
 #define P(i, def) ((i) < npar && par[i] ? par[i] : (def))
 #define CUR T.cur
+
+int plain_prompt;
+static char at_prompt;                 /* the shell is waiting for a command */
+
+static struct cell ink(void)
+{
+	struct cell c = CUR.pen;
+	if (at_prompt && T.mode & M_PASTE && T.scr == &T.main) c.fg = c.bg = C_DEFAULT;
+	return c;
+}
 #define SEND(s) pty_write(s, sizeof(s) - 1)
 
 static void reply(const char *fmt, int a, int b, int c)
@@ -128,10 +138,10 @@ static void put(u32 cp)
 	c = row(CUR.y) + x;
 	if (c[0].attr & (WIDE | SPACER)) grid_split_wide(CUR.y, x);
 	if (w == 2 && c[1].attr & (WIDE | SPACER)) grid_split_wide(CUR.y, x + 1);
-	c[0] = CUR.pen;
+	c[0] = ink();
 	c[0].cp = cp;
 	if (w == 2) {
-		c[1] = CUR.pen;
+		c[1] = ink();
 		c[1].cp = 0;
 		c[0].attr |= WIDE;
 		c[1].attr |= SPACER;
@@ -155,7 +165,7 @@ static void put_ascii(const u8 *s, int n)
 			CUR.pending = 0;
 		}
 		int x = CUR.x, k = MIN(n, T.cols - x);
-		struct cell *c = row(CUR.y) + x, pen = CUR.pen;
+		struct cell *c = row(CUR.y) + x, pen = ink();
 		if (c[0].attr & SPACER) grid_split_wide(CUR.y, x);
 		if (c[k - 1].attr & WIDE) grid_split_wide(CUR.y, x + k - 1);
 		for (int i = 0; i < k; i++) {
@@ -252,6 +262,20 @@ static u32 dec_mode(int m)
 	return 0;
 }
 
+/* Shells ask for bracketed paste while they wait for a command, and end it
+ * before they run one. zsh does so after its prompt, so clean that up too. */
+static void set_prompt(int on)
+{
+	at_prompt = on && plain_prompt && T.scr == &T.main && shell_in_front();
+	if (!at_prompt) return;
+	for (int y = CUR.y; y >= 0; y--) {
+		struct cell *c = row(y);
+		if (y < CUR.y && !(c[T.cols - 1].attr & WRAP)) break;
+		for (int x = 0; x < T.cols; x++) c[x].fg = c[x].bg = C_DEFAULT;
+		damage(y, 0, T.cols);
+	}
+}
+
 static void set_dec(int m, int on)
 {
 	u32 bit = dec_mode(m);
@@ -268,6 +292,7 @@ static void set_dec(int m, int on)
 	if (!bit) return;
 	if (bit & M_MOUSE) T.mode &= ~M_MOUSE; /* only one kind at a time */
 	T.mode = on ? T.mode | bit : T.mode & ~bit;
+	if (bit == M_PASTE) set_prompt(on);
 	if (bit == M_REVERSE) new_colors();
 	if (bit == M_ALT) {
 		int was = T.scr == &T.alt;
